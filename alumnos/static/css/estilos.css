@@ -1,0 +1,433 @@
+* {
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'caacup';
+    src: url(fonts/caacup.ttf);
+}
+
+@font-face {
+    font-family: 'oswald';
+    src: url(fonts/OswaldBold.ttf);
+    font-style: normal;
+    font-weight: bold;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    /* --- FONDO DE LA PÁGINA ACTUALIZADO CON GRADIENTE --- */
+    background: linear-gradient(
+        to left,
+        rgb(30, 183, 140), /* Verde Xbox */
+        rgb(40, 53, 167)   /* Azul PlayStation */
+    );
+    background-attachment: fixed; /* Hace que el fondo no se repita al bajar */
+    color: white;
+}
+
+nav {
+    background-color: #1eb78c;
+    padding: 18px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    text-decoration: none;
+    font-family: 'oswald', Arial, sans-serif;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    color: white; 
+    text-decoration: none;
+    font-size: 18px;
+    padding: 20px;
+    margin: 15px 10px;
+}
+
+.menu a:hover {
+    color: rgb(43, 226, 58);
+    border-bottom: 2px dashed rgb(43, 226, 58);
+    border-top: 1px dashed rgb(43, 226, 58);
+}
+
+section {
+    padding: 70px 15% 60px;
+}
+
+.hero {
+    width: 100%;
+    height: 100vh;
+    /* La sección hero mantiene su imagen de fondo mezclada con el gradiente */
+    background: linear-gradient(
+        to left,
+        rgba(30, 183, 140, 0.7), 
+        rgba(40, 53, 167, 0.7)   
+    ), url(img/img2.jpg);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    color: white; 
+    padding-top: 100px; /* Corrige la superposición con el header fijo */
+}
+
+.hero a {
+    color: rgb(193, 210, 194);
+    text-decoration: none;
+}
+
+.hero-text h1 {
+    font-family: 'caacup', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 6rem;
+}
+
+.hero-text p {
+    font-family: 'caacup', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: #2835a7;
+    color: white;
+    border: 2px solid transparent;
+    font-weight: bold;
+    font-size: 15px; 
+    transition: .50s ease all;
+}
+
+.btn:hover {
+    background: transparent;
+    color: #dedee2;
+    border: 2px solid #1eb78c;
+    transform: translateX(10px);
+}
+
+.col-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    align-items: center;
+    text-align: center;
+}
+
+.row-img {
+    width: 200px;
+    height: 200px; 
+    overflow: hidden;
+    margin: 0 auto; 
+    border-radius: 50%; 
+    cursor: pointer;
+    background-color: #ffffff; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.row-img img {
+    width: 100%;
+    height: 100%; 
+    object-fit: cover; 
+    display: block;
+    transition: 0.7s ease transform;
+}
+
+.row-img img:hover {
+    transform: scale(1.2);
+}
+
+.col-content h4 {
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'oswald', Arial, sans-serif;
+    margin-top: 15px;
+    color: #ffffff; 
+}
+
+.col-content h4:hover {
+    color: #dedee2;
+}
+
+.ofertas {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    align-items: center;
+    gap: 9rem;
+}
+
+.ofertas-img img {
+    width: 100%;
+    height: auto;
+    border-radius: 70px;
+    transition: transform 0.7s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.ofertas-img img:hover {
+    transform: scale(1.1);
+}
+
+.ofertas-text h5 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+    font-family: 'oswald', Arial, sans-serif;
+}
+
+.ofertas-text h2 {
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 6px;
+    margin-bottom: 25px;
+    font-family: 'caacup', Arial, sans-serif;
+    font-size: 3rem;
+    color: #ffffff; 
+}
+
+.ofertas-text p {
+    font-size: 18px;
+    line-height: 30px;
+    color: #e0e0e0;
+    margin-bottom: 35px;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1000;
+    width: 100%;
+    background: transparent;
+    padding: 30px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: .5s ease all;
+}
+
+header.sticky {
+    backdrop-filter: blur(15px);
+    padding: 8px 15%;
+}
+
+.menu2 {
+    display: flex;
+    align-items: center;
+}
+
+#menu-icon {
+    font-size: 30px;
+    color: #fff;
+    display: none;
+    z-index: 10001;
+    cursor: pointer;
+}
+
+@media (max-width: 960px) {
+    #menu-icon {
+        display: block;
+    }
+
+    .menu {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        background: #1e7cb7;
+        width: 100%;
+        height: 100vh;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        left: 100%;
+        padding: 40px 60px;
+        transition: 0.5s ease all;
+    }
+
+    .menu a {
+        font-size: 2.2rem;
+        margin: 20px 0;
+    }
+
+    .menu.open {
+        left: 0;
+    }
+
+    section {
+        padding: 7px 5%;
+    }
+
+    header.sticky {
+        padding: 7px 5%;
+    }
+
+    .ofertas {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+.swiper {
+  width: 100%;
+  height: auto;
+  padding-bottom: 50px;
+}
+
+.swiper-slide {
+  padding: 0 80px;
+}
+
+.categoria-card {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+  color: #fff;
+}
+
+.swiper-pagination-bullet-active {
+  background: #fff;
+}
+.cat-juegos{
+    width: 500px;
+    height: 400px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: 12px;
+}
+.categoria-de-juegos{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* ===== SECCIÓN DE CONTACTO ===== */
+.contacto-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5rem;
+    align-items: start;
+}
+
+.contacto-info h5 {
+    font-size: 22px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    margin: 0 0 20px;
+    font-family: 'oswald', Arial, sans-serif;
+}
+
+.contacto-info h2 {
+    font-family: 'caacup', Arial, sans-serif;
+    font-size: 3rem;
+    letter-spacing: 6px;
+    line-height: 1.2;
+    margin: 0 0 25px;
+}
+
+.contacto-info p {
+    font-size: 18px;
+    line-height: 30px;
+    color: #e0e0e0;
+    margin-bottom: 30px;
+}
+
+.contacto-redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.contacto-redes a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: .3s ease color;
+}
+
+.contacto-redes a i { font-size: 28px; }
+.contacto-redes a:hover { color: rgb(43, 226, 58); }
+
+.contacto-form {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(6px);
+}
+
+.contacto-form label {
+    display: block;
+    font-family: 'oswald', Arial, sans-serif;
+    letter-spacing: 1px;
+    margin: 0 0 6px;
+}
+
+.contacto-form input,
+.contacto-form select,
+.contacto-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #222;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    transition: .3s ease border-color;
+}
+
+.contacto-form textarea { resize: vertical; }
+
+.contacto-form input:focus,
+.contacto-form select:focus,
+.contacto-form textarea:focus {
+    border-color: #1eb78c;
+}
+
+.contacto-form .invalido { border-color: #ff5a5a; }
+
+.contacto-form .btn { cursor: pointer; }
+
+.contacto-estado {
+    margin: 15px 0 0;
+    min-height: 24px;
+    font-weight: bold;
+}
+
+@media (max-width: 960px) {
+    .contacto-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .contacto-seccion { padding: 40px 5%; }
+    .contacto-info h2 { font-size: 2.2rem; }
+}

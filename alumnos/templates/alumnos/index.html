@@ -1,0 +1,175 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Academia Sonora | Escuela de Música</title>
+        <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+        <link href="{% static 'css/boxicons.min.css' %}" rel="stylesheet">
+        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+        />
+
+        <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    </head>
+    <body>
+        <header>
+            <div class="header-content">
+                <h1>ACADEMIA SONORA</h1>
+                <p>ESCUELA DE MÚSICA · FORMA TU OÍDO</p>
+            </div>
+    
+            <a href="{% url 'index' %}" class="logo"> AS </a>
+            <div class="menu">
+                <a href="#Noticias">Clases</a>
+                <a href="#Juegos/Demos">Instrumentos</a>
+                <a href="#Actualizaciones">Eventos</a>
+                <a href="#Contacto" class="contacto">Contacto</a>
+                <a href="{% url 'alumno_list' %}">Alumnos</a>
+            </div>
+            <div class="menu2"> 
+                <a href="#"><i class="bx bxl-instagram-alt"></i></a>
+                <a href="#"><i class="bx bxl-discord-alt"></i></a>
+                <div class="bx bx-menu" id="menu-icon"></div>
+            </div>
+        </header>
+
+        <section class="hero" id="Noticias">   
+            <div class="hero-text">   
+                <h1 id="typed"></h1>
+                <p>APRENDE MÚSICA CON LOS MEJORES MAESTROS<br>Y DESARROLLA TU TALENTO ARTÍSTICO</p>
+                <a href="{% url 'login' %}" class="btn">INSCRÍBETE AHORA</a>
+            </div>
+        </section>
+
+        <section class="columnas" id="Juegos/Demos">
+            <div data-aos="zoom-in-down" class="col-content">
+                <div class="row">
+                    <div class="row-img">
+                        <img src="{% static 'img/piano.jpg' %}" alt="Clases de Piano">
+                    </div>
+                    <h4>PIANO</h4>
+                </div>
+          
+                <div class="row" id="Actualizaciones">
+                    <div class="row-img">
+                        <img src="{% static 'img/guitarra.jpg' %}" alt="Clases de Guitarra">
+                    </div>
+                    <h4>GUITARRA</h4>
+                </div>
+
+                <div class="row">
+                    <div class="row-img">
+                        <img src="{% static 'img/violin.jpg' %}" alt="Clases de Violín">
+                    </div>
+                    <h4>VIOLÍN</h4>
+                </div>
+            </div>
+        </section>
+
+        <section class="ofertas">
+            <div class="ofertas-img">
+                <img src="{% static 'img/4.jpg' %}" alt="Estudio de música">
+            </div>
+            <div class="ofertas-text">
+                <h5>Nuestros Cursos</h5>
+                <h2>Clases para todos</h2>
+                <p>Desde iniciación musical hasta perfeccionamiento avanzado. Elige entre clases presenciales y online, con horarios flexibles y profesores titulados.</p>
+                <a href="{% url 'alumno_list' %}" class="btn">Ver cursos</a>
+            </div>
+        </section>
+
+        <section>
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <article class="categoria-card">
+                            <img class="cat-juegos" src="{% static 'img/1.jpg' %}" alt="Teoría musical">
+                            <div class="categoria-de-juegos"> 
+                                <h3>Teoría Musical</h3>
+                                <p>Domina el lenguaje de la música: lectura, armonía, ritmo y composición. 
+                                    <br>Clases dinámicas para todos los niveles.</p>
+                                <a href="{% url 'alumno_list' %}" class="btn">Ver más</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <article class="categoria-card">
+                            <img class="cat-juegos" src="{% static 'img/2.jpg' %}" alt="Ensamble musical">
+                            <div class="categoria-de-juegos">
+                                <h3>Ensamble</h3>
+                                <p>Toca con otros músicos y desarrolla tu oído grupal.
+                                    <br>Bandas, orquestas y combos de todos los estilos.</p>
+                                <a href="{% url 'alumno_list' %}" class="btn">Ver más</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <article class="categoria-card">
+                            <img class="cat-juegos" src="{% static 'img/concierto.jpg' %}" alt="Conciertos y recitales">
+                            <div class="categoria-de-juegos">
+                                <h3>Conciertos</h3>
+                                <p>Participa en recitales y muestras artísticas.
+                                    <br>Vive la experiencia de tocar en vivo.</p>
+                                <a href="{% url 'alumno_list' %}" class="btn">Ver más</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-scrollbar"></div>
+            </div>
+        </section>
+
+        <section class="contacto-seccion" id="Contacto">
+            <div data-aos="fade-up" class="contacto-content">
+                <div class="contacto-info">
+                    <h5>¿Hablamos?</h5>
+                    <h2>Contáctanos</h2>
+                    <p>¿Quieres más información sobre nuestros cursos, horarios o profesores? Escríbenos y te ayudamos a elegir el mejor camino musical.</p>
+                    <div class="contacto-redes">
+                        <a href="#" aria-label="Instagram"><i class="bx bxl-instagram-alt"></i> Instagram</a>
+                        <a href="#" aria-label="Discord"><i class="bx bxl-discord-alt"></i> Discord</a>
+                    </div>
+                </div>
+
+                <form id="form-contacto" class="contacto-form" novalidate>
+                    <label for="c-nombre">Nombre</label>
+                    <input type="text" id="c-nombre" name="nombre" placeholder="Tu nombre" required>
+
+                    <label for="c-correo">Correo electrónico</label>
+                    <input type="email" id="c-correo" name="correo" placeholder="tucorreo@ejemplo.com" required>
+
+                    <label for="c-asunto">Asunto</label>
+                    <select id="c-asunto" name="asunto" required>
+                        <option value="">Selecciona un asunto</option>
+                        <option>Información de cursos</option>
+                        <option>Clases de prueba</option>
+                        <option>Colaboración</option>
+                        <option>Otro</option>
+                    </select>
+
+                    <label for="c-mensaje">Mensaje</label>
+                    <textarea id="c-mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje..." required></textarea>
+
+                    <button type="submit" class="btn">Enviar mensaje</button>
+                    <p id="contacto-estado" class="contacto-estado" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+        <script src="{% static 'js/script.js' %}"></script>    
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+        <script>
+            AOS.init();
+        </script>
+    </body>
+</html>
